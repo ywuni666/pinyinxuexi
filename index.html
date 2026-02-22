@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>儿童识字小报生成器</h1>
+      <p class="subtitle">适合 5-9 岁孩子的识字学习小报</p>
+    </header>
+
+    <!-- API Key 设置 -->
+    <div class="api-key-section">
+      <label>API Key:</label>
+      <input type="password" id="apiKey" placeholder="请输入您的 Nano Banana Pro API Key">
+      <button id="saveKeyBtn">保存</button>
+      <span id="keyStatus"></span>
+    </div>
+
+    <!-- 表单区域 -->
+    <div class="form-section">
+      <div class="form-group">
+        <label>选择场景:</label>
+        <select id="sceneSelect">
+          <option value="">请选择...</option>
+          <!-- 动态填充 -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>小报标题:</label>
+        <input type="text" id="titleInput" placeholder="如：走进超市、快乐医院">
+      </div>
+
+      <button id="generateBtn" class="generate-btn">生成小报</button>
+    </div>
+
+    <!-- 词库预览 -->
+    <div id="wordPreview" class="word-preview hidden">
+      <h3>词库预览</h3>
+      <div id="wordContent"></div>
+    </div>
+
+    <!-- 进度显示 -->
+    <div id="progressSection" class="progress-section hidden">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressText">正在生成中...</p>
+    </div>
+
+    <!-- 结果显示 -->
+    <div id="resultSection" class="result-section hidden">
+      <h3>生成结果</h3>
+      <div id="resultImages"></div>
+      <a id="downloadBtn" class="download-btn" download>下载图片</a>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="errorMsg" class="error-msg hidden"></div>
+  </div>
+
+  <script src="js/wordLibrary.js"></script>
+  <script src="js/promptBuilder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
